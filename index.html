@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An event-driven loot tracker. Enter loot items with a name and value, store them in an array, and see the running list and total value update on the page.">
+    <meta name="author" content="Juntao Zhong">
+    <title>Dungeon Loot Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+
+  <body>
+    <header class="site-header">
+      <h1>Dungeon Loot Tracker</h1>
+      <p class="tagline">Add loot one item at a time. The list and total update as you go.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Add Loot</h2>
+
+        <!--
+          The button is type="button" so the form never submits or reloads the page.
+        -->
+        <form id="loot-form" class="loot-form">
+          <div class="field">
+            <label for="loot-name">Loot name</label>
+            <input
+              type="text"
+              id="loot-name"
+              name="loot-name"
+              autocomplete="off"
+              placeholder="Flaming Sword"
+            >
+          </div>
+
+          <div class="field">
+            <label for="loot-value">Loot value</label>
+            <input
+              type="number"
+              id="loot-value"
+              name="loot-value"
+              min="0"
+              step="any"
+              inputmode="decimal"
+              placeholder="75"
+            >
+          </div>
+
+          <button type="button" id="add-loot-button" class="add-button">
+            Add Loot
+          </button>
+        </form>
+
+        <p id="message" class="message" role="alert" aria-live="assertive"></p>
+      </section>
+
+      <!-- Output panel: the rendered loot list and the running total. -->
+      <section class="panel" aria-labelledby="list-heading">
+        <h2 id="list-heading">Collected Loot</h2>
+
+        <!-- aria-live="polite" announces list changes without interrupting. -->
+        <ul id="loot-list" class="loot-list" aria-live="polite"></ul>
+
+        <p id="total-value" class="total" aria-live="polite">
+          Total Loot Value: 0.00
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>CA10 &ndash; Event-Driven Programming &middot; Loot System</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

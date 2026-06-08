@@ -1,0 +1,170 @@
+/*
+  styles.css — CA10 Loot System
+
+  This layout is provisional for this week and will be refactored into a
+  responsive grid next week. The goal here is a structured, readable form
+  with accessible contrast and visible focus states, not final visual design.
+*/
+
+:root {
+  --color-parchment: #f4efe4;
+  --color-surface: #fbf8f1;
+  --color-ink: #2a2620;
+  --color-muted: #5c554a;
+  --color-forest: #1f5d4c;
+  --color-forest-dark: #164236;
+  --color-error: #9b1c1c;
+  --color-border: #d8cfbd;
+  --radius: 8px;
+  --gap: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+
+.site-header {
+  padding: 2rem 1.25rem 1.25rem;
+  text-align: center;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--color-forest-dark);
+}
+
+.tagline {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+}
+
+.layout {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: var(--color-forest-dark);
+}
+
+.loot-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-weight: bold;
+}
+
+.field input {
+  padding: 0.6rem 0.7rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-ink);
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.add-button {
+  align-self: flex-start;
+  padding: 0.65rem 1.4rem;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--color-forest);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background-color: var(--color-forest-dark);
+}
+
+/* Visible focus state is required for keyboard accessibility (ADA). */
+.field input:focus-visible,
+.add-button:focus-visible {
+  outline: 3px solid var(--color-forest-dark);
+  outline-offset: 2px;
+}
+
+.message {
+  min-height: 1.25rem;
+  margin: 1rem 0 0;
+  font-weight: bold;
+  color: var(--color-error);
+}
+
+.loot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.loot-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.loot-list li.empty {
+  justify-content: flex-start;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.loot-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+
+.total {
+  margin: 1.25rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--color-border);
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--color-forest-dark);
+}
+
+.site-footer {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--color-muted);
+  border-top: 2px solid var(--color-border);
+}
